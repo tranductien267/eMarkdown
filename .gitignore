@@ -1,0 +1,24 @@
+# Dependencies & build output
+node_modules/
+build/
+dist/
+app/bin/
+app/obj/
+*.zip
+
+# Optional redistributable (Microsoft installer, do not commit)
+redist/*.exe
+
+# Portable-mode data created when running next to the exe
+portable.txt
+/data/
+
+# IDE / OS
+.vs/
+.vscode/
+*.user
+*.suo
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

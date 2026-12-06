@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <!-- Offline only: no network access is allowed except the local virtual hosts. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://doc.emd.example; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>eMarkdown</title>
+  <script src="js/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/markdown.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="app" class="mode-view">
+    <header id="topbar">
+      <nav id="menubar" role="menubar"></nav>
+      <div id="mode-switch" role="group">
+        <button type="button" id="btn-view" class="seg on" data-mode="view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C7 5 2.7 8.1 1 12c1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
+          <span data-i18n="mode.view"></span>
+        </button>
+        <button type="button" id="btn-edit" class="seg" data-mode="edit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          <span data-i18n="mode.edit"></span>
+        </button>
+      </div>
+    </header>
+    <div id="tabbar">
+      <div id="tabs" role="tablist"></div>
+      <button type="button" id="tab-new" title="">+</button>
+    </div>
+    <main id="main">
+      <section id="editor-pane"></section>
+      <div id="splitter" role="separator" aria-orientation="vertical"></div>
+      <section id="preview-pane">
+        <div id="preview-scroll"><article id="preview" class="markdown-body"></article></div>
+      </section>
+    </main>
+    <footer id="statusbar">
+      <span id="st-pos" class="st"></span>
+      <span class="st-spacer"></span>
+      <span id="st-chars" class="st"></span>
+      <button type="button" id="st-zoom" class="st st-btn"></button>
+      <button type="button" id="st-eol" class="st st-btn"></button>
+      <button type="button" id="st-enc" class="st st-btn"></button>
+    </footer>
+  </div>
+  <div id="findbar" hidden>
+    <input id="find-input" type="text" autocomplete="off" spellcheck="false">
+    <span id="find-info"></span>
+    <button type="button" id="find-prev" title="Shift+F3">&#x2191;</button>
+    <button type="button" id="find-next" title="F3">&#x2193;</button>
+    <label class="find-opt"><input type="checkbox" id="find-case"><span data-i18n="find.case"></span></label>
+    <button type="button" id="find-close" title="Esc">&#x2715;</button>
+  </div>
+  <div id="drop-hint" hidden></div>
+</body>
+</html>

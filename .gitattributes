@@ -1,0 +1,11 @@
+* text=auto
+
+# Windows batch files must keep CRLF, or labels/goto can break
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+
+*.cs   text eol=crlf
+*.csproj text eol=crlf
+
+*.ico  binary
+*.png  binary
